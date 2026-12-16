@@ -34,11 +34,15 @@ mail = Mail(app)
 # DATABASE CONNECTION
 def get_db_connection():
     return mysql.connector.connect(
-        host=os.getenv("DB_HOST", "localhost"),
+        host=os.getenv("DB_HOST"),
         user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD"),
         database=os.getenv("DB_NAME"),
-        port=int(os.getenv("DB_PORT", "3306"))
+        port=int(os.getenv("DB_PORT", "4000")),
+        ssl_ca=os.getenv("DB_SSL_CA"),
+        ssl_verify_cert=True,
+        ssl_verify_identity=True,
+        connection_timeout=30
     )
 
 
@@ -1866,125 +1870,3 @@ def logout():
 # RUN APPLICATION
 if __name__ == "__main__":
     app.run(debug=os.getenv("FLASK_DEBUG", "0") == "1")
-# ADMIN DOCUMENT VERIFICATION PAGE
-@app.route("/admin/documents")
-def admin_documents():
-
-    if "admin_id" not in session:
-        return redirect(url_for("admin_login"))
-
-    db = None
-    cursor = None
-
-    try:
-        db = get_db_connection()
-        cursor = db.cursor(dictionary=True)
-
-        cursor.execute("""
-            SELECT
-                ud.document_id,
-                ud.student_id,
-                ud.scholarship_name,
-                ud.document_name,
-                ud.file_name,
-                ud.status,
-                ud.uploaded_at,
-                s.name AS student_name,
-                s.email AS student_email
-            FROM uploaded_documents ud
-            JOIN students s
-                ON ud.student_id = s.student_id
-            ORDER BY ud.uploaded_at DESC
-        """)
-
-        documents = cursor.fetchall()
-
-        return render_template(
-            "admin_documents.html",
-            documents=documents,
-            admin_name=session.get("admin_name")
-        )
-
-    finally:
-        if cursor:
-            cursor.close()
-        if db and db.is_connected():
-            db.close()
-
-
-# ADMIN VIEW / DOWNLOAD DOCUMENT
-@app.route("/admin/document/<int:document_id>")
-def admin_view_document(document_id):
-
-    if "admin_id" not in session:
-        return redirect(url_for("admin_login"))
-
-    db = None
-    cursor = None
-
-    try:
-        db = get_db_connection()
-        cursor = db.cursor(dictionary=True)
-
-        cursor.execute("""
-            SELECT file_name
-            FROM uploaded_documents
-            WHERE document_id = %s
-        """, (document_id,))
-
-        document = cursor.fetchone()
-
-        if not document:
-            abort(404)
-
-        upload_folder = os.path.join(
-            app.root_path, "private_uploads"
-        )
-
-        return send_from_directory(
-            upload_folder,
-            document["file_name"],
-            as_attachment=True
-        )
-
-    finally:
-        if cursor:
-            cursor.close()
-        if db and db.is_connected():
-            db.close()
-
-
-# ADMIN UPDATE DOCUMENT STATUS
-@app.route("/admin/update-document/<int:document_id>", methods=["POST"])
-def update_document_status(document_id):
-
-    if "admin_id" not in session:
-        return redirect(url_for("admin_login"))
-
-    new_status = request.form.get("status", "")
-
-    if new_status not in ["Verified", "Rejected"]:
-        abort(400)
-
-    db = None
-    cursor = None
-
-    try:
-        db = get_db_connection()
-        cursor = db.cursor()
-
-        cursor.execute("""
-            UPDATE uploaded_documents
-            SET status = %s
-            WHERE document_id = %s
-        """, (new_status, document_id))
-
-        db.commit()
-
-        return redirect(url_for("admin_documents"))
-
-    finally:
-        if cursor:
-            cursor.close()
-        if db and db.is_connected():
-            db.close()
