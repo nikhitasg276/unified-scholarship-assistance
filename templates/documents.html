@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarship Document Upload</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .documents-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .upload-card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-top: 25px;
+        }
+
+        .upload-card h2 {
+            color: #174b87;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        select, input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #0866c6;
+            color: white;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 7px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #064e99;
+        }
+
+        .document-list {
+            margin-top: 20px;
+            padding: 18px;
+            background: #f2f7ff;
+            border-radius: 10px;
+        }
+
+        .document-list li {
+            margin: 12px 0;
+        }
+
+        .message {
+            background: #e5f7e9;
+            color: #17652c;
+            padding: 13px;
+            border-radius: 7px;
+            margin-top: 15px;
+        }
+
+        .error {
+            background: #ffe8e8;
+            color: #a00000;
+            padding: 13px;
+            border-radius: 7px;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #174b87;
+            color: white;
+        }
+
+        .status {
+            color: #b36b00;
+            font-weight: bold;
+        }
+
+        .note {
+            background: #eaf4ff;
+            padding: 15px;
+            border-radius: 9px;
+            margin-top: 25px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">Scholarship Portal</div>
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<main class="documents-container">
+
+    <h1>Scholarship Document Upload</h1>
+
+    <p>
+        Select your scholarship to view its document requirements
+        and upload the required files.
+    </p>
+
+    {% if message %}
+        <div class="message">{{ message }}</div>
+    {% endif %}
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <div class="upload-card">
+
+        <h2>1. Select Scholarship</h2>
+
+        <form method="GET" action="/documents">
+
+            <label>Select Scholarship</label>
+
+            <select name="scholarship"
+                    onchange="this.form.submit()" required>
+
+                <option value="">Choose Scholarship</option>
+
+                {% for scholarship in scholarships %}
+                    <option value="{{ scholarship }}"
+                        {% if selected_scholarship == scholarship %}
+                            selected
+                        {% endif %}>
+                        {{ scholarship }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+        </form>
+
+    </div>
+
+    {% if selected_scholarship %}
+
+    <div class="upload-card">
+
+        <h2>2. Required Documents</h2>
+
+        <p>
+            Scholarship:
+            <strong>{{ selected_scholarship }}</strong>
+        </p>
+
+        <div class="document-list">
+
+            <ul>
+                {% for document in required_documents %}
+                    <li>{{ document }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+    </div>
+
+    <div class="upload-card">
+
+        <h2>3. Upload Your Document</h2>
+
+        <form method="POST"
+              action="/documents"
+              enctype="multipart/form-data">
+
+            <input type="hidden"
+                   name="scholarship"
+                   value="{{ selected_scholarship }}">
+
+            <label>Select Document</label>
+
+            <select name="document_name" required>
+
+                <option value="">Choose Document</option>
+
+                {% for document in required_documents %}
+                    <option value="{{ document }}">
+                        {{ document }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <label>Choose File</label>
+
+            <input type="file"
+                   name="document_file"
+                   accept=".pdf,.jpg,.jpeg,.png"
+                   required>
+
+            <p>Accepted formats: PDF, JPG, JPEG, PNG. Maximum size: 5 MB.</p>
+
+            <button type="submit">Upload Document</button>
+
+        </form>
+
+    </div>
+
+    <div class="upload-card">
+
+        <h2>4. Uploaded Documents</h2>
+
+        {% if uploaded_documents %}
+
+        <table>
+            <tr>
+                <th>Document Name</th>
+                <th>Upload Date</th>
+                <th>Status</th>
+                <th>File</th>
+            </tr>
+
+            {% for document in uploaded_documents %}
+            <tr>
+                <td>{{ document.document_name }}</td>
+
+                <td>{{ document.uploaded_at }}</td>
+
+                <td class="status">{{ document.status }}</td>
+
+                <td>
+                    <a href="{{ url_for('view_my_document',
+                        document_id=document.document_id) }}">
+                        View / Download
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p>No documents uploaded yet.</p>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+    <div class="note">
+        <strong>Important:</strong>
+        The document requirements shown are preliminary examples.
+        Always check the official scholarship notification for
+        the final requirements. Uploaded documents remain pending
+        until an authorized administrator verifies them.
+    </div>
+
+</main>
+
+</body>
+</html>

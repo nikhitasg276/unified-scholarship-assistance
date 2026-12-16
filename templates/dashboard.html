@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .dashboard-card h2 {
+            color: #174b87;
+        }
+
+        .dashboard-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .dashboard-card a {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 12px 20px;
+            background: #0866c6;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">Scholarship Portal</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<section class="dashboard-container">
+
+    <h1>Welcome, {{ name }}!</h1>
+    <p>Your student dashboard is ready.</p>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <h2>🎓 Scholarships</h2>
+            <p>Explore government and private scholarship opportunities.</p>
+            <a href="/scholarships">Explore Scholarships</a>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>✓ Eligibility</h2>
+            <p>Check which scholarships you may qualify for.</p>
+            <a href="/eligibility">Check Eligibility</a>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>📄 Documents</h2>
+            <p>View required documents and preparation guidance.</p>
+            <a href="/documents">View Guidance</a>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>📋 Application Tracking</h2>
+            <p>Save your applications and track their progress.</p>
+            <a href="/tracking">Track Application</a>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>👤 Student Profile</h2>
+            <p>View and manage your student information.</p>
+            <a href="/profile">View Profile</a>
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

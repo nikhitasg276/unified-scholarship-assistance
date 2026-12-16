@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Unified Scholarship Assistance Platform</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        
+
+        .navbar nav a.admin-nav-link {
+            color: white;
+            font-weight: 700;
+        }
+
+        .footer-links a {
+            margin: 0 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">Scholarship Portal</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="/login">Student Login</a>
+            <a href="/admin-login" class="admin-nav-link">Admin Login</a>
+            <a href="/register" class="register-btn">Register</a>
+        </nav>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="home-hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">YOUR EDUCATION, OUR PRIORITY</span>
+
+            <h1>
+                Find the Right Scholarship.
+                <span>Build Your Future.</span>
+            </h1>
+
+            <p>
+                Discover scholarship opportunities, check your eligibility,
+                understand required documents and get application guidance
+                all in one place.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/register" class="main-btn">
+                    Get Started →
+                </a>
+
+                <a href="/login" class="secondary-btn">
+                    Student Login
+                </a>
+
+                <a href="/admin-login" class="admin-login-btn">
+                    Admin Login →
+                </a>
+            </div>
+
+            <div class="hero-note">
+                Explore opportunities. Achieve your dreams.
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.pexels.com/photos/267885/pexels-photo-267885.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                alt="University students studying together"
+                onerror="this.style.display='none'">
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section class="home-about" id="about">
+
+        <div class="about-image">
+            <img
+                src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=900&q=85"
+                alt="Students studying in a library">
+        </div>
+
+        <div class="about-content">
+
+            <span class="section-tag">ABOUT OUR PLATFORM</span>
+
+            <h2>Making Scholarship Information Easy for Every Student</h2>
+
+            <p>
+                Unified Scholarship Assistance Platform helps students
+                discover suitable scholarships by providing scholarship
+                information, eligibility checking, document guidance
+                and application assistance in one place.
+            </p>
+
+            <p>
+                Our aim is to make scholarship information simple,
+                accessible and easy to understand.
+            </p>
+
+            <a href="/register" class="about-btn">Join Our Platform →</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Features Section -->
+    <section class="home-features" id="features">
+
+        <div class="features-heading">
+
+            <span class="section-tag">OUR SERVICES</span>
+
+            <h2>What We Offer</h2>
+
+            <p>
+                Everything students need to understand and explore
+                scholarship opportunities.
+            </p>
+
+        </div>
+
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80"
+                    alt="Student studying">
+
+                <div class="feature-info">
+                    <div class="feature-icon">🎓</div>
+
+                    <h3>Scholarship Information</h3>
+
+                    <p>
+                        Explore different government and private
+                        scholarship opportunities.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80"
+                    alt="Student using laptop">
+
+                <div class="feature-info">
+                    <div class="feature-icon">✓</div>
+
+                    <h3>Eligibility Checking</h3>
+
+                    <p>
+                        Check which scholarships match your
+                        student profile.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80"
+                    alt="Documents and writing">
+
+                <div class="feature-info">
+                    <div class="feature-icon">📄</div>
+
+                    <h3>Document Guidance</h3>
+
+                    <p>
+                        Understand the documents required
+                        for scholarship applications.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80"
+                    alt="Students working together">
+
+                <div class="feature-info">
+                    <div class="feature-icon">🤝</div>
+
+                    <h3>Application Assistance</h3>
+
+                    <p>
+                        Get guidance on scholarship
+                        application procedures.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Call To Action -->
+    <section class="home-cta">
+
+        <h2>Your Educational Journey Deserves Support</h2>
+
+        <p>
+            Start exploring scholarship opportunities and take
+            a step towards your future.
+        </p>
+
+        <a href="/register" class="cta-btn">Create Your Account →</a>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="home-footer">
+
+        <h3>Unified Scholarship Assistance Platform</h3>
+
+        <p>Empowering Students Through Education</p>
+
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="/login">Student Login</a>
+            <a href="/admin-login">Admin Login</a>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Unified Scholarship Assistance Platform. All Rights Reserved.
+        </div>
+
+    </footer>
+
+</body>
+</html>

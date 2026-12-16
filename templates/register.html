@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration | Scholarship Portal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">Scholarship Portal</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+        </nav>
+    </header>
+
+    <!-- Registration Section -->
+    <section class="auth-container">
+
+        <form class="auth-box" method="POST" action="/register">
+
+            <h2>Student Registration</h2>
+
+            <p class="form-description">
+                Create your account to explore scholarship opportunities.
+            </p>
+
+            <!-- Error Message -->
+            {% if error %}
+            <div class="message error-message">
+
+                <div class="message-icon">✕</div>
+
+                <div class="message-content">
+                    <h3>Registration Failed!</h3>
+                    <p>{{ error }}</p>
+                </div>
+
+            </div>
+            {% endif %}
+
+            <!-- Success Message -->
+            {% if success %}
+            <div class="message success-message">
+
+                <div class="message-icon">✓</div>
+
+                <div class="message-content">
+                    <h3>Registration Successful!</h3>
+                    <p>{{ success }}</p>
+                </div>
+
+            </div>
+            {% endif %}
+
+            <!-- Full Name -->
+            <label>Full Name</label>
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <!-- Email -->
+            <label>Email Address</label>
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email address"
+                required
+            >
+
+            <!-- Phone -->
+            <label>Phone Number</label>
+            <input
+                type="tel"
+                name="phone"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                placeholder="Enter 10 digit mobile number"
+                required
+            >
+
+            <!-- Password -->
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                minlength="8"
+                placeholder="Create password"
+                required
+            >
+
+            <!-- Confirm Password -->
+            <label>Confirm Password</label>
+            <input
+                type="password"
+                name="confirm_password"
+                minlength="8"
+                placeholder="Confirm password"
+                required
+            >
+
+            <!-- Submit Button -->
+            <button type="submit">Create Account</button>
+
+            <p class="auth-link">
+                Already have an account?
+                <a href="/login">Login here</a>
+            </p>
+
+        </form>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Unified Scholarship Assistance Platform. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

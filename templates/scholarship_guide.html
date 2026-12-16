@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSP Application Guide</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f3f6fc;
+            color: #243047;
+        }
+
+        header {
+            background: linear-gradient(120deg, #173b82, #4169d8);
+            color: white;
+            padding: 30px 7%;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+        }
+
+        .container {
+            max-width: 950px;
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        .guide-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0000000d;
+        }
+
+        h2 {
+            color: #193d83;
+        }
+
+        li {
+            margin: 12px 0;
+            line-height: 1.6;
+        }
+
+        p {
+            line-height: 1.7;
+            color: #56647a;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            background: #315bc0;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .apply-btn:hover {
+            background: #193d83;
+        }
+
+        .note {
+            background: #fff8e8;
+            padding: 16px;
+            border-left: 4px solid #e4a52c;
+            border-radius: 7px;
+            line-height: 1.6;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #315bc0;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Karnataka SSP Post-Matric Scholarship</h1>
+    <p>Complete application guidance for students</p>
+</header>
+
+<div class="container">
+
+    <a href="{{ url_for('scholarships') }}" class="back-btn">
+        ← Back to Scholarships
+    </a>
+
+    <div class="guide-card">
+        <h2>1. About the Scholarship</h2>
+        <p>
+            The Karnataka SSP Post-Matric Scholarship
+            provides financial assistance to eligible
+            students pursuing education after Class 10.
+        </p>
+    </div>
+
+    <div class="guide-card">
+        <h2>2. Eligibility Requirements</h2>
+        <ul>
+            <li>The student should satisfy the applicable Karnataka residence requirements.</li>
+            <li>The student should belong to a category covered by the selected scheme.</li>
+            <li>Family income must satisfy the scheme's income limit.</li>
+            <li>The student must be studying an eligible post-matric course.</li>
+            <li>Other academic and scheme-specific conditions may apply.</li>
+        </ul>
+    </div>
+
+    <div class="guide-card">
+        <h2>3. Documents to Keep Ready</h2>
+        <ul>
+            <li>Aadhaar Card</li>
+            <li>Previous Year Marks Card</li>
+            <li>Income Certificate</li>
+            <li>Caste or Category Certificate, if applicable</li>
+            <li>Bank Account Details</li>
+            <li>College Admission Details</li>
+            <li>Other documents requested by the selected scheme</li>
+        </ul>
+    </div>
+
+    <div class="guide-card">
+        <h2>4. How to Apply</h2>
+        <ol>
+            <li>Visit the official Karnataka SSP portal.</li>
+            <li>Register or log in using the required credentials.</li>
+            <li>Select the applicable scholarship scheme.</li>
+            <li>Enter your personal and academic details.</li>
+            <li>Provide the required bank and other information.</li>
+            <li>Upload the documents requested by the portal.</li>
+            <li>Review all details before submitting the application.</li>
+            <li>Save the acknowledgement or application number.</li>
+        </ol>
+    </div>
+
+    <div class="guide-card">
+        <h2>5. Official Application Website</h2>
+        <p>
+            Complete your application through the
+            official Karnataka SSP portal.
+        </p>
+
+        <a class="apply-btn"
+           href="https://ssp.postmatric.karnataka.gov.in/"
+           target="_blank"
+           rel="noopener">
+            Visit Official SSP Portal →
+        </a>
+    </div>
+
+    <div class="note">
+        <strong>Important:</strong>
+        This is general guidance, not a confirmed list
+        of requirements for every SSP scheme. Eligibility,
+        documents and application dates can differ.
+        Always follow the latest official notification
+        and instructions displayed on SSP.
+    </div>
+
+</div>
+
+</body>
+</html>

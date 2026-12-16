@@ -1,0 +1,674 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Scholarships | Unified Scholarship Assistance Platform</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fc;
+            color: #243047;
+        }
+
+        header {
+            background: linear-gradient(120deg, #173b82, #4169d8);
+            color: white;
+            padding: 25px 7%;
+        }
+
+        header h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #e0eaff;
+            line-height: 1.5;
+        }
+
+        nav {
+            background: white;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #00000010;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #244b9b;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1250px;
+            margin: 30px auto;
+        }
+
+        .intro {
+            margin-bottom: 22px;
+        }
+
+        .intro h2 {
+            color: #193d83;
+            margin-bottom: 8px;
+        }
+
+        .intro p {
+            color: #647087;
+            line-height: 1.6;
+        }
+
+        .search-area {
+            display: flex;
+            gap: 12px;
+            margin: 22px 0;
+            flex-wrap: wrap;
+        }
+
+        .search-area input,
+        .search-area select {
+            padding: 13px;
+            border: 1px solid #d5ddeb;
+            border-radius: 8px;
+            background: white;
+            font-size: 15px;
+        }
+
+        .search-area input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .search-area select {
+            min-width: 190px;
+        }
+
+        .count {
+            margin-bottom: 18px;
+            color: #52617a;
+            font-weight: bold;
+        }
+
+        .scholarship-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            border: 1px solid #e1e8f4;
+            box-shadow: 0 4px 15px #1b39700b;
+            display: flex;
+            flex-direction: column;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px #1b39701a;
+        }
+
+        .number {
+            color: #4269c7;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        .card h3 {
+            color: #193d83;
+            font-size: 19px;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+
+        .category {
+            display: inline-block;
+            background: #eaf0ff;
+            color: #3155a5;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 13px;
+            width: fit-content;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #56647a;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .card strong {
+            color: #263b62;
+        }
+
+        details {
+            margin-top: 7px;
+            margin-bottom: 14px;
+        }
+
+        details summary {
+            cursor: pointer;
+            color: #315bc0;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 8px 0;
+        }
+
+        details p {
+            margin-top: 7px;
+        }
+
+        .apply-btn {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background: #315bc0;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .apply-btn:hover {
+            background: #193d83;
+        }
+
+        .notice {
+            background: #fff8e8;
+            border-left: 4px solid #e4a52c;
+            padding: 15px;
+            border-radius: 7px;
+            margin: 25px 0;
+            color: #6e5626;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 35px;
+            color: #647087;
+            background: white;
+            border-radius: 10px;
+        }
+
+        footer {
+            text-align: center;
+            background: #173b82;
+            color: white;
+            padding: 20px;
+            margin-top: 45px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 92%;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            nav {
+                padding: 13px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Unified Scholarship Assistance Platform</h1>
+    <p>Explore scholarships and find financial support for your education.</p>
+</header>
+
+<nav>
+    <a href="{{ url_for('dashboard') }}">← Dashboard</a>
+    <a href="{{ url_for('profile') }}">My Profile</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+</nav>
+
+<div class="container">
+
+    <div class="intro">
+        <h2>Explore Scholarships</h2>
+        <p>
+            Find different government and private scholarships.
+            Check the eligibility requirements, benefits and official
+            application websites before applying.
+        </p>
+    </div>
+
+    <div class="search-area">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search scholarship by name or keyword..."
+            onkeyup="filterScholarships()"
+        >
+
+        <select id="categoryFilter" onchange="filterScholarships()">
+            <option value="all">All Categories</option>
+            <option value="government">Government</option>
+            <option value="engineering">Engineering</option>
+            <option value="girls">For Girls</option>
+            <option value="minority">Minority</option>
+            <option value="private">Private</option>
+            <option value="merit">Merit Based</option>
+        </select>
+    </div>
+
+    <p class="count" id="resultCount">Showing 20 scholarships</p>
+
+    <div class="scholarship-grid" id="scholarshipGrid">
+
+        <!-- 1 -->
+        <div class="card" data-category="government">
+            <span class="number">SCHOLARSHIP 01</span>
+            <h3>Karnataka SSP Post-Matric Scholarship</h3>
+            <span class="category">Government</span>
+            <p><strong>Who can apply:</strong> Eligible Karnataka students pursuing post-matric courses.</p>
+            <p><strong>Eligibility:</strong> Depends on the student's category, family income, course and scheme rules.</p>
+            <p><strong>Benefit:</strong> Scholarship assistance and eligible fee reimbursement.</p>
+            <details>
+                <summary>View details</summary>
+                <p>Students should check their category-specific requirements, documents and current application dates on the SSP portal.</p>
+            </details>
+            <a class="apply-btn" href="https://ssp.postmatric.karnataka.gov.in/" target="_blank" rel="noopener">Apply / Visit SSP</a>
+            <a class="apply-btn" href="{{ url_for('scholarship_guide', slug='ssp') }}">View Application Guide</a>
+        </div>
+
+        <!-- 2 -->
+        <div class="card" data-category="government merit">
+            <span class="number">SCHOLARSHIP 02</span>
+            <h3>National Scholarship Portal (NSP) Schemes</h3>
+            <span class="category">Government</span>
+            <p><strong>Who can apply:</strong> Students eligible for central government scholarship schemes.</p>
+            <p><strong>Eligibility:</strong> Varies according to the particular scholarship, category, income and academic performance.</p>
+            <p><strong>Benefit:</strong> Financial assistance as specified by each scheme.</p>
+            <details>
+                <summary>View details</summary>
+                <p>NSP provides access to multiple central and other participating scholarship schemes. Students must select the appropriate scheme.</p>
+            </details>
+            <a class="apply-btn" href="https://scholarships.gov.in/" target="_blank" rel="noopener">Visit NSP Portal</a>
+            <a class="apply-btn" href="{{ url_for('scholarship_guide', slug='nsp') }}">View Application Guide</a>
+        </div>
+
+        <!-- 3 -->
+        <div class="card" data-category="private merit">
+            <span class="number">SCHOLARSHIP 03</span>
+            <h3>SBI Platinum Jubilee Asha Scholarship</h3>
+            <span class="category">Private</span>
+            <p><strong>Who can apply:</strong> Students studying in eligible school and higher education courses.</p>
+            <p><strong>Eligibility:</strong> Academic marks, family income and institution requirements apply.</p>
+            <p><strong>Benefit:</strong> Financial assistance according to the selected education category.</p>
+            <details>
+                <summary>View details</summary>
+                <p>Check the latest SBI Asha programme notification for eligible courses, marks, income limits and award amounts.</p>
+            </details>
+            <a class="apply-btn" href="https://www.sbiashascholarship.co.in/" target="_blank" rel="noopener">Visit Scholarship Portal</a>
+            <a class="apply-btn" href="{{ url_for('scholarship_guide', slug='sbi-asha') }}">View Application Guide</a>
+        </div>
+
+        <!-- 4 -->
+        <div class="card" data-category="government merit">
+            <span class="number">SCHOLARSHIP 04</span>
+            <h3>PM-USP Central Sector Scholarship</h3>
+            <span class="category">Merit Based</span>
+            <p><strong>Who can apply:</strong> Meritorious students pursuing higher education.</p>
+            <p><strong>Eligibility:</strong> Class 12 merit, family income and other scheme conditions apply.</p>
+            <p><strong>Benefit:</strong> Annual financial assistance as specified in the scheme guidelines.</p>
+            <details>
+                <summary>View details</summary>
+                <p>Students should check the latest Ministry of Education guidelines and NSP application requirements.</p>
+            </details>
+            <a class="apply-btn" href="https://scholarships.gov.in/" target="_blank" rel="noopener">Apply Through NSP</a>
+            <a class="apply-btn" href="{{ url_for('scholarship_guide', slug='pm-usp') }}">View Application Guide</a>
+        </div>
+
+        <!-- 5 -->
+        <div class="card" data-category="government engineering girls">
+            <span class="number">SCHOLARSHIP 05</span>
+            <h3>AICTE Pragati Scholarship</h3>
+            <span class="category">For Girls</span>
+            <p><strong>Who can apply:</strong> Eligible girl students admitted to AICTE-approved technical courses.</p>
+            <p><strong>Eligibility:</strong> Admission, family income and other AICTE scheme conditions apply.</p>
+            <p><strong>Benefit:</strong> Financial assistance for technical education as per current guidelines.</p>
+            <details>
+                <summary>View details</summary>
+                <p>Check the current AICTE notification for eligible institutions, course levels and application requirements.</p>
+            </details>
+            <a class="apply-btn" href="https://scholarships.gov.in/" target="_blank" rel="noopener">Visit NSP Portal</a>
+            <a class="apply-btn" href="{{ url_for('scholarship_guide', slug='aicte-pragati') }}">View Application Guide</a>
+        </div>
+
+        <!-- 6 -->
+        <div class="card" data-category="government engineering">
+            <span class="number">SCHOLARSHIP 06</span>
+            <h3>AICTE Saksham Scholarship</h3>
+            <span class="category">Engineering</span>
+            <p><strong>Who can apply:</strong> Eligible students with disabilities pursuing approved technical courses.</p>
+            <p><strong>Eligibility:</strong> Disability certificate, admission and other AICTE requirements apply.</p>
+            <p><strong>Benefit:</strong> Financial assistance according to AICTE guidelines.</p>
+            <details>
+                <summary>View details</summary>
+                <p>Students should check the latest AICTE notification for disability percentage, course and institution conditions.</p>
+            </details>
+            <a class="apply-btn" href="https://scholarships.gov.in/" target="_blank" rel="noopener">Visit NSP Portal</a>
+            <a class="apply-btn" href="{{ url_for('scholarship_guide', slug='aicte-saksham') }}">View Application Guide</a>
+        </div>
+
+        <!-- 7 -->
+        <div class="card" data-category="government">
+            <span class="number">SCHOLARSHIP 07</span>
+            <h3>SC/ST Post-Matric Scholarship</h3>
+            <span class="category">Government</span>
+            <p><strong>Who can apply:</strong> Eligible SC and ST students studying after Class 10.</p>
+            <p><strong>Eligibility:</strong> Community certificate, family income and course conditions apply.</p>
+            <p><strong>Benefit:</strong> Eligible tuition fee reimbursement and maintenance allowance.</p>
+            <details>
+                <summary>View details</summary>
+                <p>Requirements and application portals may differ according to the state and the particular scheme.</p>
+            </details>
+            <a class="apply-btn" href="https://scholarships.gov.in/" target="_blank" rel="noopener">Visit NSP Portal</a>
+            <a class="apply-btn" href="{{ url_for('scholarship_guide', slug='sc-st-post-matric') }}">View Application Guide</a>
+        </div>
+
+        <!-- 8 -->
+        <div class="card" data-category="government">
+            <span class="number">SCHOLARSHIP 08</span>
+            <h3>Karnataka Vidyasiri Scholarship</h3>
+            <span class="category">Government</span>
+            <p><strong>Who can apply:</strong> Eligible Karnataka students pursuing post-matric education.</p>
+            <p><strong>Eligibility:</strong> Category, income, hostel availability and course requirements apply.</p>
+            <p><strong>Benefit:</strong> Financial support for eligible students' food and accommodation expenses.</p>
+            <details>
+                <summary>View details</summary>
+                <p>Check the latest Karnataka government notification for the applicable benefit and eligibility rules.</p>
+            </details>
+            <a class="apply-btn" href="https://ssp.postmatric.karnataka.gov.in/" target="_blank" rel="noopener">Visit SSP Portal</a>
+            <a class="apply-btn" href="{{ url_for('scholarship_guide', slug='vidyasiri') }}">View Application Guide</a>
+        </div>
+
+        <!-- 9 -->
+        <div class="card" data-category="government girls merit">
+            <span class="number">SCHOLARSHIP 09</span>
+            <h3>Sanchi Honnamma Scholarship</h3>
+            <span class="category">For Girls</span>
+            <p><strong>Who can apply:</strong> Meritorious female students admitted to first-year UG programmes in Government and Private Aided colleges in Karnataka.</p>
+            <p><strong>Eligibility:</strong> Karnataka resident; at least 50% marks (45% for SC/ST) in the previous qualifying exam.</p>
+            <p><strong>Benefit:</strong> ₹2,000 per year.</p>
+            <details>
+                <summary>View details</summary>
+                <p>Students must pass semester examinations to continue receiving the scholarship in the second and third years.</p>
+            </details>
+            <a class="apply-btn" href="https://ssp.karnataka.gov.in/" target="_blank" rel="noopener">Apply Through SSP</a>
+            <a class="apply-btn" href="{{ url_for('scholarship_guide', slug='sanchi-honnamma') }}">View Application Guide</a>
+        </div>
+
+        <!-- 10 -->
+        <div class="card" data-category="government merit">
+            <span class="number">SCHOLARSHIP 10</span>
+            <h3>Sir C.V. Raman Scholarship</h3>
+            <span class="category">Merit Based</span>
+            <p><strong>Who can apply:</strong> First-year B.Sc. students in Government and Private Aided colleges in Karnataka.</p>
+            <p><strong>Eligibility:</strong> At least two basic science subjects; 65% marks (60% for SC/ST) in the previous exam in the first attempt.</p>
+            <p><strong>Benefit:</strong> ₹5,000 per year.</p>
+            <details>
+                <summary>View details</summary>
+                <p>No family income limit is specified in the details provided. Students must maintain 60% marks in each semester for renewal.</p>
+            </details>
+            <a class="apply-btn" href="https://dce.karnataka.gov.in/info-2/Student+Scholarships/en" target="_blank" rel="noopener">View Scheme Details</a>
+            <a class="apply-btn" href="{{ url_for('scholarship_guide', slug='cv-raman') }}">View Application Guide</a>
+        </div>
+
+        <!-- 11 -->
+        <div class="card" data-category="government girls">
+            <span class="number">SCHOLARSHIP 11</span>
+            <h3>Full Fee Reimbursement for Girls</h3>
+            <span class="category">For Girls</span>
+            <p><strong>Who can apply:</strong> Female students studying regular UG or PG courses in eligible Government colleges in Karnataka.</p>
+            <p><strong>Eligibility:</strong> Karnataka domicile, required attendance and academic progression.</p>
+            <p><strong>Benefit:</strong> Eligible college fee reimbursement.</p>
+            <details>
+                <summary>View details</summary>
+                <p>Reimbursement amounts and conditions depend on the course and current Department of Collegiate Education rules.</p>
+            </details>
+            <a class="apply-btn" href="https://ssp.karnataka.gov.in/" target="_blank" rel="noopener">Apply Through SSP</a>
+            <a class="apply-btn" href="{{ url_for('scholarship_guide', slug='girls-fee-reimbursement') }}">View Application Guide</a>
+        </div>
+
+        <!-- 12 -->
+        <div class="card" data-category="government">
+            <span class="number">SCHOLARSHIP 12</span>
+            <h3>Children of Defence Personnel Scholarship</h3>
+            <span class="category">Government</span>
+            <p><strong>Who can apply:</strong> Students pursuing eligible UG courses whose parents are serving defence personnel.</p>
+            <p><strong>Eligibility:</strong> Parent must be serving in the Army, Navy or Air Force, with eligible college admission.</p>
+            <p><strong>Benefit:</strong> Eligible degree course fee reimbursement.</p>
+            <details>
+                <summary>View details</summary>
+                <p>Students should verify the applicable conditions and documents with the Department of Collegiate Education. Separate schemes may exist for children and widows of ex-servicemen.</p>
+            </details>
+            <a class="apply-btn" href="https://dce.karnataka.gov.in/info-2/Student+Scholarships/en" target="_blank" rel="noopener">View Scheme Details</a>
+            <a class="apply-btn" href="{{ url_for('scholarship_guide', slug='defence-personnel') }}">View Application Guide</a>
+        </div>
+
+        <!-- 13 -->
+        <div class="card" data-category="government minority">
+            <span class="number">SCHOLARSHIP 13</span>
+            <h3>Minority Scholarships and Fellowships</h3>
+            <span class="category">Minority</span>
+            <p><strong>Who can apply:</strong> Eligible Karnataka residents belonging to Muslim, Christian, Jain, Buddhist, Sikh and Parsi communities.</p>
+            <p><strong>Eligibility:</strong> Income limits, academic marks and other conditions vary by scheme.</p>
+            <p><strong>Benefit:</strong> Fee reimbursement, maintenance assistance, Vidyasiri support and research fellowships, where eligible.</p>
+            <details>
+                <summary>View details</summary>
+                <p>Includes applicable Pre-Matric, Post-Matric, Merit-cum-Means, Vidyasiri and M.Phil./Ph.D. fellowship schemes. Each has separate requirements.</p>
+            </details>
+            <a class="apply-btn" href="https://dom.karnataka.gov.in/english" target="_blank" rel="noopener">Visit Minority Welfare Department</a>
+            <a class="apply-btn" href="{{ url_for('scholarship_guide', slug='minority-scholarships') }}">View Application Guide</a>
+        </div>
+
+        <!-- 14 -->
+        <div class="card" data-category="government">
+            <span class="number">SCHOLARSHIP 14</span>
+            <h3>Sandeepani Shishya Vethana Scholarship</h3>
+            <span class="category">Government</span>
+            <p><strong>Who can apply:</strong> Eligible Karnataka students belonging to the Brahmin community in post-matric courses.</p>
+            <p><strong>Eligibility:</strong> Family income below ₹8 lakh, EWS certificate and academic requirements apply. Professional courses have admission conditions.</p>
+            <p><strong>Benefit:</strong> Financial assistance for general and professional courses as per scheme rules.</p>
+            <details>
+                <summary>View details</summary>
+                <p>Check the current KSBDB notification for exact income, admission quota, course and benefit conditions.</p>
+            </details>
+            <a class="apply-btn" href="https://ksbdb.karnataka.gov.in/26/sandeepani-scholarship/en" target="_blank" rel="noopener">Visit KSBDB Portal</a>
+            <a class="apply-btn" href="{{ url_for('scholarship_guide', slug='sandeepani') }}">View Application Guide</a>
+        </div>
+
+        <!-- 15 -->
+        <div class="card" data-category="private merit">
+            <span class="number">SCHOLARSHIP 15</span>
+            <h3>HDFC Bank Parivartan ECSS Scholarship</h3>
+            <span class="category">Private</span>
+            <p><strong>Who can apply:</strong> Eligible school and college students, including UG and professional course students.</p>
+            <p><strong>Eligibility:</strong> Academic performance and family income requirements apply.</p>
+            <p><strong>Benefit:</strong> Financial assistance according to the education category.</p>
+            <details>
+                <summary>View details</summary>
+                <p>Students should check the latest programme notification for marks, income limits, eligible courses and award amounts.</p>
+            </details>
+            <a class="apply-btn" href="https://www.parivartanecss.com/" target="_blank" rel="noopener">Visit Scholarship Portal</a>
+            <a class="apply-btn" href="{{ url_for('scholarship_guide', slug='hdfc-ecss') }}">View Application Guide</a>
+        </div>
+
+        <!-- 16 -->
+        <div class="card" data-category="private merit">
+            <span class="number">SCHOLARSHIP 16</span>
+            <h3>Reliance Foundation Undergraduate Scholarship</h3>
+            <span class="category">Merit Based</span>
+            <p><strong>Who can apply:</strong> Eligible first-year undergraduate students from different streams.</p>
+            <p><strong>Eligibility:</strong> Class 12 marks, household income and other programme conditions apply.</p>
+            <p><strong>Benefit:</strong> Scholarship support of up to ₹2 lakh over the degree programme, subject to selection and rules.</p>
+            <details>
+                <summary>View details</summary>
+                <p>Selection may include academic and aptitude assessment. Check the current application announcement.</p>
+            </details>
+            <a class="apply-btn" href="https://scholarships.reliancefoundation.org/UG_Scholarship.aspx" target="_blank" rel="noopener">Visit Official Website</a>
+            <a class="apply-btn" href="{{ url_for('scholarship_guide', slug='reliance-ug') }}">View Application Guide</a>
+        </div>
+
+        <!-- 17 -->
+        <div class="card" data-category="private engineering">
+            <span class="number">SCHOLARSHIP 17</span>
+            <h3>Bharti Airtel Scholarship</h3>
+            <span class="category">Engineering</span>
+            <p><strong>Who can apply:</strong> Eligible first-year students in selected technology and engineering courses at specified institutions.</p>
+            <p><strong>Eligibility:</strong> Institution, course and family income conditions apply.</p>
+            <p><strong>Benefit:</strong> Eligible tuition, hostel and mess fee support and a laptop, as per programme rules.</p>
+            <details>
+                <summary>View details</summary>
+                <p>Only students studying in institutions and courses listed in the current programme guidelines can apply.</p>
+            </details>
+            <a class="apply-btn" href="https://www.bhartiairtelfoundation.org/bharti-airtel-scholarship" target="_blank" rel="noopener">Visit Official Website</a>
+            <a class="apply-btn" href="{{ url_for('scholarship_guide', slug='bharti-airtel') }}">View Application Guide</a>
+        </div>
+
+        <!-- 18 -->
+        <div class="card" data-category="private girls merit">
+            <span class="number">SCHOLARSHIP 18</span>
+            <h3>Kotak Kanya Scholarship</h3>
+            <span class="category">For Girls</span>
+            <p><strong>Who can apply:</strong> Eligible female students entering the first year of professional UG courses.</p>
+            <p><strong>Eligibility:</strong> Class 12 marks, family income and institution conditions apply.</p>
+            <p><strong>Benefit:</strong> Financial support of up to ₹1.5 lakh per year, subject to scheme rules.</p>
+            <details>
+                <summary>View details</summary>
+                <p>Students should check the current notification for the eligible courses, marks and income requirements.</p>
+            </details>
+            <a class="apply-btn" href="https://kotakeducationfoundation.org/" target="_blank" rel="noopener">Visit Official Website</a>
+            <a class="apply-btn" href="{{ url_for('scholarship_guide', slug='kotak-kanya') }}">View Application Guide</a>
+        </div>
+
+        <!-- 19 -->
+        <div class="card" data-category="private engineering merit">
+            <span class="number">SCHOLARSHIP 19</span>
+            <h3>Foundation for Excellence Scholarship</h3>
+            <span class="category">Engineering</span>
+            <p><strong>Who can apply:</strong> Eligible students admitted to selected engineering, medical and other professional courses.</p>
+            <p><strong>Eligibility:</strong> Family income, entrance examination rank and course requirements apply.</p>
+            <p><strong>Benefit:</strong> Financial support according to the selected programme.</p>
+            <details>
+                <summary>View details</summary>
+                <p>Check the latest FFE programme for exact eligible courses, income conditions and scholarship amounts.</p>
+            </details>
+            <a class="apply-btn" href="https://ffe.org/scholarships/" target="_blank" rel="noopener">Visit FFE Website</a>
+            <a class="apply-btn" href="{{ url_for('scholarship_guide', slug='foundation-for-excellence') }}">View Application Guide</a>
+        </div>
+
+        <!-- 20 -->
+        <div class="card" data-category="private merit">
+            <span class="number">SCHOLARSHIP 20</span>
+            <h3>Tata Capital Pankh Scholarship</h3>
+            <span class="category">Private</span>
+            <p><strong>Who can apply:</strong> Eligible students studying diploma and undergraduate courses.</p>
+            <p><strong>Eligibility:</strong> Academic marks, family income and course requirements depend on the programme.</p>
+            <p><strong>Benefit:</strong> Financial assistance according to the applicable scholarship category.</p>
+            <details>
+                <summary>View details</summary>
+                <p>Check the latest Tata Capital Pankh scholarship announcement for exact benefits and application requirements.</p>
+            </details>
+            <a class="apply-btn" href="https://www.tatacapital.com/sustainability/education.html" target="_blank" rel="noopener">Visit Official Website</a>
+            <a class="apply-btn" href="{{ url_for('scholarship_guide', slug='tata-pankh') }}">View Application Guide</a>
+        </div>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+        <h3>No scholarships found!</h3>
+        <p>Try searching with another scholarship name or category.</p>
+    </div>
+
+    <div class="notice">
+        <strong>Important Notice:</strong>
+        This platform provides general scholarship information for student guidance.
+        Eligibility, scholarship amounts, application dates and available schemes
+        may change. Always read the latest official notification before applying.
+        Applying through this website does not guarantee scholarship approval.
+    </div>
+
+</div>
+
+<footer>
+    <p>Unified Scholarship Assistance Platform</p>
+    <p>Helping students discover educational opportunities.</p>
+</footer>
+
+<script>
+    function filterScholarships() {
+
+        const searchValue =
+            document.getElementById("searchInput").value.toLowerCase();
+
+        const categoryValue =
+            document.getElementById("categoryFilter").value;
+
+        const cards = document.querySelectorAll(".card");
+
+        let visibleCount = 0;
+
+        cards.forEach(function(card) {
+
+            const cardText = card.innerText.toLowerCase();
+            const categories = card.dataset.category.split(" ");
+
+            const matchesSearch =
+                cardText.includes(searchValue);
+
+            const matchesCategory =
+                categoryValue === "all" ||
+                categories.includes(categoryValue);
+
+            if (matchesSearch && matchesCategory) {
+                card.style.display = "flex";
+                visibleCount++;
+            } else {
+                card.style.display = "none";
+            }
+
+        });
+
+        document.getElementById("resultCount").innerText =
+            "Showing " + visibleCount + " scholarships";
+
+        document.getElementById("noResults").style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+</script>
+
+</body>
+</html>

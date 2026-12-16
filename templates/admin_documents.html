@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document Verification | Admin</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background: #f4f6fb;
+    color: #263248;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+h2 {
+    color: #172554;
+}
+
+.back-btn {
+    background: #172554;
+    color: white;
+    padding: 11px 17px;
+    border-radius: 7px;
+    text-decoration: none;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    background: #eff6ff;
+    color: #172554;
+}
+
+.view-btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+select {
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.update-btn {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.status {
+    font-weight: 600;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #64748b;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h2>📄 Document Verification</h2>
+            <p>Welcome, {{ admin_name }}</p>
+        </div>
+
+        <a href="{{ url_for('admin_dashboard') }}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="panel">
+
+        <h3>Student Uploaded Documents</h3>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Email</th>
+                        <th>Scholarship</th>
+                        <th>Document</th>
+                        <th>Uploaded Date</th>
+                        <th>File</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for doc in documents %}
+
+                    <tr>
+                        <td>{{ doc.student_name }}</td>
+
+                        <td>{{ doc.student_email }}</td>
+
+                        <td>{{ doc.scholarship_name }}</td>
+
+                        <td>{{ doc.document_name }}</td>
+
+                        <td>{{ doc.uploaded_at }}</td>
+
+                        <td>
+                            <a class="view-btn"
+                               href="{{ url_for('admin_view_document', document_id=doc.document_id) }}">
+                                View File
+                            </a>
+                        </td>
+
+                        <td class="status">
+                            {{ doc.status or 'Pending' }}
+                        </td>
+
+                        <td>
+                            <form method="POST"
+                                  action="{{ url_for('update_document_status', document_id=doc.document_id) }}">
+
+                                <select name="status" required>
+                                    <option value="">Select</option>
+                                    <option value="Verified">Verified</option>
+                                    <option value="Rejected">Rejected</option>
+                                </select>
+
+                                <button type="submit" class="update-btn">
+                                    Update
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="8" class="empty">
+                            No student documents uploaded yet.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

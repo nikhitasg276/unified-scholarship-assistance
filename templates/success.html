@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Successful | Scholarship Portal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">Scholarship Portal</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+        </nav>
+    </header>
+
+    <section class="success-page">
+
+        <div class="success-card">
+
+            <div class="success-icon">✓</div>
+
+            <h1>Registration Successful!</h1>
+
+            <h3>Welcome, {{ name }}!</h3>
+
+            <p>
+                Your registration details have been submitted successfully.
+                Your student account has been created.
+            </p>
+
+            <div class="message success-message">
+                <p>{{ email_message }}</p>
+            </div>
+
+            <p>
+                You can now log in and explore available scholarships.
+            </p>
+
+            <a href="/login" class="success-login-btn">
+                Continue to Login →
+            </a>
+
+            <br><br>
+
+            <a href="/" class="success-home-link">
+                Back to Home
+            </a>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 Unified Scholarship Assistance Platform. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Tracking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .tracking-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .tracking-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+        }
+
+        .tracking-card input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        .tracking-card button {
+            background: #0866c6;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .application-item {
+            background: #f3f7fc;
+            padding: 18px;
+            margin-top: 15px;
+            border-radius: 9px;
+        }
+
+        .status {
+            color: #0866c6;
+            font-weight: bold;
+        }
+
+        .message {
+            background: #eaf4ff;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">Scholarship Portal</div>
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<main class="tracking-container">
+
+    <h1>Application Tracking</h1>
+    <p>Add your scholarship applications and track their progress.</p>
+
+    {% if message %}
+    <div class="message">{{ message }}</div>
+    {% endif %}
+
+    <div class="tracking-card">
+        <h2>Add New Application</h2>
+
+        <form method="POST" action="/tracking">
+
+            <label>Scholarship Name</label>
+            <input type="text" name="scholarship_name"
+                   placeholder="Enter scholarship name" required>
+
+            <label>Application Reference Number (Optional)</label>
+            <input type="text" name="reference_number"
+                   placeholder="Enter reference number">
+
+            <button type="submit">Save Application</button>
+        </form>
+    </div>
+
+    <div class="tracking-card">
+        <h2>My Applications</h2>
+
+        {% if applications %}
+            {% for app in applications %}
+            <div class="application-item">
+                <h3>{{ app[0] }}</h3>
+                <p><strong>Reference Number:</strong>
+                    {{ app[1] or "Not provided" }}</p>
+                <p><strong>Applied Date:</strong> {{ app[2] }}</p>
+                <p class="status">Status: {{ app[3] }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>You have not added any applications yet.</p>
+        {% endif %}
+
+    </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Login | Scholarship Portal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">Scholarship Portal</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/register">Register</a>
+        </nav>
+    </header>
+
+    <!-- Login Section -->
+    <section class="auth-container">
+
+        <form class="auth-box" method="POST" action="/login">
+
+            <h2>Student Login</h2>
+
+            <p class="form-description">
+                Welcome back! Login to your student account.
+            </p>
+
+            <!-- Error Message -->
+            {% if error %}
+            <div class="message error-message">
+                <div class="message-icon">✕</div>
+
+                <div class="message-content">
+                    <h3>Login Failed!</h3>
+                    <p>{{ error }}</p>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Email -->
+            <label>Email Address</label>
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your registered email"
+                required
+            >
+
+            <!-- Password -->
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <!-- Login Button -->
+            <button type="submit">Login</button>
+
+            <p class="auth-link">
+                Don't have an account?
+                <a href="/register">Register here</a>
+            </p>
+
+        </form>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            © 2026 Unified Scholarship Assistance Platform.
+            All Rights Reserved.
+        </p>
+    </footer>
+
+</body>
+</html>
